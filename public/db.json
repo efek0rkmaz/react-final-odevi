@@ -1,0 +1,15 @@
+{
+  "personel": [
+    { "id": 1, "ad": "Ahmet Yılmaz", "birim": "Yazılım", "tel": "0555 111 22 33", "durum": "Çalışıyor" },
+    { "id": 2, "ad": "Ayşe Demir", "birim": "İK", "tel": "0532 444 55 66", "durum": "İzinde" },
+    { "id": 3, "ad": "Mehmet Can", "birim": "Satış", "tel": "0544 222 33 44", "durum": "Çalışıyor" }
+  ],
+  "araclar": [
+    { "id": 1, "plaka": "34 VR 123", "model": "Renault Megane", "km": "120.000", "durum": "Sahada" },
+    { "id": 2, "plaka": "06 AB 999", "model": "Ford Transit", "km": "250.000", "durum": "Serviste" }
+  ],
+  "envanter": [
+    { "id": 1, "tur": "Laptop", "model": "MacBook Pro", "zimmet": "Ahmet Yılmaz" },
+    { "id": 2, "tur": "Yazıcı", "model": "Canon LBP", "zimmet": "Muhasebe" }
+  ]
+}

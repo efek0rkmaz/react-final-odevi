@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* GÜNDÜZ RENKLERİ */
+    --bg-body: #f0f2f5;
+    --bg-card: #ffffff;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --border-color: #dfe6e9;
+    --input-bg: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* GECE RENKLERİ (Özel Ayarlı) */
+.dark-mode {
+    --bg-body: #121212;        /* Daha derin siyah */
+    --bg-card: #1e1e1e;        /* Kartlar için koyu gri */
+    --text-main: #e0e0e0;      /* Göz yormayan kırık beyaz */
+    --text-muted: #a0a0a0;
+    --border-color: #333333;
+    --input-bg: #2c2c2c;       /* Inputlar karttan biraz farklı olsun */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* --- GENEL AYARLAR --- */
+body { 
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    font-family: 'Outfit', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+.app-container {
+    background-color: var(--bg-body) !important;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* --- KARTLAR --- */
+.card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* --- TABLO DÜZELTMESİ (Sorunu Çözen Kısım) --- */
+.table {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Tablo Başlıkları */
+.table thead th {
+    background-color: var(--bg-body) !important; 
+    color: var(--text-main) !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 15px;
+}
+
+/* Tablo Hücreleri (Her bir kutucuk) */
+.table td {
+    background-color: var(--bg-card) !important; /* Kart rengiyle aynı olsun */
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Satırın üzerine gelince (Hover) */
+.table-hover > tbody > tr:hover > * {
+    background-color: var(--border-color) !important; /* Hafif aydınlansın */
+    color: var(--text-main) !important;
+    box-shadow: none !important;
+}
+
+/* --- FORM INPUTLARI (Yazı Kutuları) --- */
+.form-control {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    border-color: #0984e3 !important;
+    box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.2);
+    background-color: var(--input-bg) !important;
+    color: var(--text-main) !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.8;
+}
+
+/* --- BUTONLAR VE DİĞERLERİ --- */
+.btn { border-radius: 8px; font-weight: 500; }
+
+/* Dark mode butonları netleştirelim */
+.dark-mode .btn-outline-danger {
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+.dark-mode .btn-outline-danger:hover {
+    background-color: #ff6b6b;
+    color: #fff;
+}
+.dark-mode .btn-outline-warning {
+    color: #feca57;
+    border-color: #feca57;
+}
+.dark-mode .btn-outline-warning:hover {
+    background-color: #feca57;
+    color: #000;
+}
+
+/* Navbar ve Marka */
+.navbar {
+    background: linear-gradient(135deg, #2d3436 0%, #000000 100%) !important;
+}
+.navbar-brand {
+    background: -webkit-linear-gradient(45deg, #0984e3, #00cec9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+/* Footer ve Dropdown */
+footer, .dropdown-menu {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+.dropdown-item { color: var(--text-main) !important; }
+.dropdown-item:hover { background-color: var(--border-color) !important; }
+
+/* Boş Veri İkonu */
+.empty-state i { color: var(--text-muted); font-size: 3rem; margin-bottom: 1rem; }
+
+/* Giriş Animasyonu */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.container-fluid { animation: fadeIn 0.5s ease-out; }
+
+/* --- KART BAŞLIK DÜZELTMESİ (Beyazlık Sorunu) --- */
+.card-header {
+    background-color: var(--bg-card) !important; /* Kartın rengi neyse o olsun */
+    border-bottom: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+/* --- SEÇİM KUTUSU (SELECT) DÜZELTMESİ --- */
+.form-select {
+    background-color: var(--input-bg) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* Seçim yaparken kenarı mavi yansın */
+.form-select:focus {
+    background-color: var(--input-bg) !important;
+    color: var(--text-main) !important;
+    border-color: #0984e3 !important;
+    box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.2);
+}
+
+/* Ok işaretini (Chevron) de gri yapalım ki karanlıkta görünsün */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23adb5bd' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+/* --- BÜYÜTEÇ SİMGESİ (Input Group Text) --- */
+.input-group-text {
+    background-color: var(--input-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-main) !important;
+}
+
+/* --- SON HAREKETLER LİSTESİ (List Group) --- */
+.list-group-item {
+    background-color: var(--bg-card) !important; /* Kart rengini alsın */
+    color: var(--text-main) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* --- ÖZEL NAVBAR MENÜSÜ --- */
+.nav-link-custom {
+    cursor: pointer; /* Kesinlikle EL İŞARETİ çıksın */
+    color: rgba(255, 255, 255, 0.65); /* Hafif sönük beyaz */
+    text-decoration: none;
+    font-weight: 500;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent; /* Alt çizgi için yer ayır */
+    transition: all 0.3s ease; /* Yumuşak geçiş */
+}
+
+/* Üzerine gelince (Hover) */
+.nav-link-custom:hover {
+    color: #ffffff; /* Tam beyaz olsun */
+    transform: translateY(-2px); /* Çok hafif yukarı kalksın */
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3); /* Hafif parlasın */
+}
+
+/* O anki aktif sayfa */
+.nav-link-custom.active {
+    color: #ffffff;
+    border-bottom-color: #0984e3; /* Mavi çizgi */
+    font-weight: 600;
+}
+
+/* --- ONLINE YAZISI DÜZELTMESİ --- */
+.navbar-brand .badge {
+    -webkit-text-fill-color: #fff !important; /* Şeffaflığı iptal et, beyaz yap */
+    color: #fff !important;
+}
+/* --- DARK MODE DÜZELTMESİ --- */
+/* text-muted sınıfını bizim tanımladığımız renklere zorluyoruz */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Sürücü isminin olduğu kutuyu da gece moduna uyumlu yapalım */
+.dark-mode .alert-light {
+    background-color: #2c2c2c !important; /* Koyu gri arka plan */
+    color: #fff !important; /* Beyaz yazı */
+    border-color: #444 !important;
+}
+
+/* Sürücü ismindeki 'text-dark' sınıfını gece modunda eziyoruz */
+.dark-mode .text-dark {
+    color: #e0e0e0 !important;
+}
+
+/* --- SÜRÜCÜ KUTUSU DÜZELTMESİ (GECE MODU) --- */
+
+/* Gece modunda o beyaz kutunun arka planını koyu gri yapıyoruz */
+.dark-mode .alert-light, 
+.dark-mode .bg-light {
+    background-color: #2b2d42 !important; /* Koyu lacivert-gri */
+    border-color: #444 !important;
+    color: #fff !important;
+}
+
+/* Kutunun içindeki siyah yazıyı (text-dark) beyaza zorluyoruz */
+.dark-mode .alert-light .text-dark,
+.dark-mode .bg-light .text-dark {
+    color: #e0e0e0 !important;
+}
